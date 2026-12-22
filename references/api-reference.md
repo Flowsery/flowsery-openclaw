@@ -501,9 +501,9 @@ An omitted `currency` is stored as `USD`, not the website currency, so always se
 
 **Behavior:**
 
-- `transactionId` must be unique. A repeated id is rejected, not deduplicated.
+- `transactionId` must be unique per website. An id already recorded there is rejected with `409`, not deduplicated.
 - A new payment also records a `payment` goal completion (`free_trial` when `amount` is 0). `isRenewal: true` counts the revenue but skips that goal.
-- `isRefund: true` with an existing `transactionId` marks that payment refunded by `amount` instead of creating a new record. A `transactionId` that belongs to another website answers `400`. Prefer this over `DELETE /payments` when the charge should stay in history.
+- `isRefund: true` with an existing `transactionId` marks that payment refunded by `amount` instead of creating a new record. Prefer this over `DELETE /payments` when the charge should stay in history.
 - Attribution looks up a known visitor by `visitorUid`, then `customerId` or `email`. With no match the revenue is still recorded but its source, country and device show as Unknown.
 
 **Note:** Stripe, LemonSqueezy, and Polar payments are tracked automatically when connected; only use this for other providers.

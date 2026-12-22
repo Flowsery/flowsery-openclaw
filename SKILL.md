@@ -2,7 +2,7 @@
 name: flowsery
 description: Query web analytics data from Flowsery Analytics, a privacy-first web analytics platform. Retrieve real-time visitors, time series, breakdowns (device, page, country, referrer, campaign, channel, exit link, and 25 dimensions total), visitor profiles with activity timelines, and the bugs, broken flows and UX problems the AI found in session recordings. Only after explicit user confirmation, it can also create goal and payment records and permanently delete goal events and payment records. Visitor profiles and payments include personal data (email, name, location, revenue), so handle them as PII. Use when the user wants to check their website traffic, analyze visitor behavior, view revenue data, track conversions, or manage goal/payment records on their Flowsery-tracked sites.
 homepage: https://flowsery.com
-version: 1.3.0
+version: 1.3.1
 metadata: { 'openclaw': { 'emoji': '📊', 'primaryEnv': 'FLOWSERY_API_KEY', 'requires': { 'env': ['FLOWSERY_API_KEY'] } } }
 ---
 
@@ -240,7 +240,7 @@ Required: `amount`, `currency`, `transactionId`. Optional: `visitorUid`, `sessio
 
 Behavior to know before calling:
 
-- `transactionId` must be unique. A repeated id is rejected, not deduplicated.
+- `transactionId` must be unique per website. An id already recorded there is rejected with `409`, not deduplicated.
 - A new payment also records a `payment` goal completion (`free_trial` when `amount` is 0). `isRenewal: true` counts the revenue but skips that goal.
 - `isRefund: true` with an existing `transactionId` marks that payment refunded by `amount` instead of creating a new record. Prefer this over `DELETE /payments` when the charge should stay in history.
 - Attribution looks up a known visitor by `visitorUid`, then `customerId` or `email`. With no match the revenue is still recorded, but its source, country and device show as Unknown.
