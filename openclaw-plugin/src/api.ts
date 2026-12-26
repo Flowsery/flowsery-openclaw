@@ -13,7 +13,7 @@ export function readConfig(api: { config?: unknown }): PluginConfig {
 function requireToken(cfg: PluginConfig): string {
   if (!cfg.apiKey) {
     throw new Error(
-      "No Flowsery API token configured. Set plugins.entries.flowsery.config.apiKey. Create a workspace token at https://flowsery.com under API Tokens.",
+      "No Flowsery API token configured. Set plugins.entries.flowsery.config.apiKey. Create one at https://flowsery.com under API Tokens.",
     );
   }
   if (!cfg.apiKey.startsWith(TOKEN_PREFIX)) {

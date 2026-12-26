@@ -11,7 +11,7 @@ openclaw plugins enable flowsery
 openclaw gateway restart
 ```
 
-Create a workspace token at [flowsery.com](https://flowsery.com) under API
+Create an API token at [flowsery.com](https://flowsery.com) under API
 Tokens.
 
 ```json5
@@ -27,7 +27,7 @@ Tokens.
 }
 ```
 
-A workspace token spans every site in the workspace, so each query needs a
+An API token spans every site in the account it belongs to, so each query needs a
 `websiteId` or a `domain`. Call `flowsery_websites` first to get them.
 
 ## Tools
