@@ -80,7 +80,7 @@ export default definePluginEntry({
       name: "flowsery_websites",
       label: "Flowsery: list websites",
       description:
-        "List the websites this workspace token can read, with id, domain, timezone, currency, and KPI goal per site. Call this first: every other tool needs a websiteId or domain from this list, and omitting both fails with 'Website ID or domain is required'. Takes no parameters; the token decides the scope.",
+        "List the websites this API token can read, with id, domain, timezone, currency, and KPI goal per site. Call this first: every other tool needs a websiteId or domain from this list, and omitting both fails with 'Website ID or domain is required'. Takes no parameters; the token decides the scope.",
       parameters: Type.Object({}),
       async execute(_toolCallId, _params, signal) {
         return jsonResult(await callApi(cfg(), "GET", "/websites", { signal }));
